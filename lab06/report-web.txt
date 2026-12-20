@@ -1,0 +1,9 @@
+Attacker report for: case/logs/access.log
+Failed password events : 0
+Top attacker           : none
+
+Top 3 failed-login sources:
+
+
+Top 3 targeted usernames:
+

@@ -1,0 +1,23 @@
+Lab 7 Investigation
+
+validate_login.sh runs
+
+alice  - CURRENT (student, active), 0 failed, 6 accepted, risk NONE. Warning: has logins and a plaintext password. Exit code 0
+bob    - CURRENT (student, active), 0 failed, 5 accepted, risk NONE. Warning: has logins and a plaintext password. Exit code 0
+eve    - CURRENT (staff, active), 0 failed, 3 accepted, risk NONE. Exit code 0
+david  - CURRENT (student, disabled), 0 failed, 0 accepted, risk NONE. Exit code 0
+admin  - LEGACY, 17 failed, 0 accepted, risk HIGH. Warning: attacker guessing account names. Exit code 2
+root   - LEGACY, 10 failed, 0 accepted, risk MEDIUM. Warning: attacker guessing account names. Exit code 2
+backup - LEGACY, 4 failed, 0 accepted, risk LOW. Warning: attacker guessing account names. Exit code 2
+oracle - UNKNOWN, 3 failed, 0 accepted, risk LOW. Warning: attacker guessing account names. Exit code 3
+nobody - UNKNOWN, 0 failed, 0 accepted, risk NONE. Exit code 3
+
+Questions
+
+1. None of the targeted usernames are current accounts. The attacker was just trying common names like admin and root instead of real users.
+
+2. admin, root and backup are legacy accounts. root would be the most dangerous if it still existed because it has full control of the server.
+
+3. No. There were no accepted logins for disabled accounts and all accepted logins came from 192.168 addresses. This doesn't prove nothing happened though, because someone inside the network could have logged in with a stolen password.
+
+4. alice and bob both have plaintext passwords in passwords.txt and successful logins. alice logged in from 4 different addresses and bob from 3. This is worth reporting because someone could have found the passwords and used them.

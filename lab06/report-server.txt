@@ -1,0 +1,13 @@
+Attacker report for: ../lab03/auth.log
+Failed password events : 124
+Top attacker           : 203.0.113.10
+
+Top 3 failed-login sources:
+     51 203.0.113.10
+     37 198.51.100.24
+     15 198.51.100.77
+
+Top 3 targeted usernames:
+     39 admin
+     35 root
+     18 guest

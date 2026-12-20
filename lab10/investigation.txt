@@ -1,0 +1,13 @@
+Lab 10 Investigation
+
+1. The exit code was 1. This matches the report because indicators were found.
+
+2. 4 logs were scanned:
+access.log - 2 IOC matches
+auth.log - 3 IOC matches
+firewall.log - 3 IOC matches
+nested/archive/old.log - 0 IOC matches
+
+3. The break happened for auth.log and firewall.log. It didn't make me miss anything because check_iocs.sh also only finds 3 matches in both of them.
+
+4. If the script runs every night with nobody watching, the exit code is how you know if something was found.

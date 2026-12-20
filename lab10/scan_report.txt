@@ -1,0 +1,22 @@
+File          : case/logs/firewall.log
+  Lines       : 5
+  Failed login: 0
+  IOC matches : 3
+  Note        : stopped checking after 3 matches
+File          : case/logs/auth.log
+  Lines       : 60
+  Failed login: 45
+  IOC matches : 3
+  Note        : stopped checking after 3 matches
+File          : case/logs/access.log
+  Lines       : 80
+  Failed login: 0
+  IOC matches : 2
+File          : case/nested/archive/old.log
+  Lines       : 1
+  Failed login: 0
+  IOC matches : 0
+
+Logs scanned        : 4
+Total IOC matches   : 8
+Result: indicators found - collection needs further investigation

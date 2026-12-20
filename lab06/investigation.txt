@@ -1,0 +1,30 @@
+Lab 6 Investigation
+
+logstats table
+
+File                      Lines   Failed logins   First timestamp   Last timestamp
+case/logs/auth.log        60      45              Sep 20 08:00:20   Sep 20 08:46:20
+../lab03/auth.log         184     124             Sep 20 08:00:20   Sep 20 10:05:52
+
+(the full server log from Lab 3 is in ../lab03 in my repo)
+
+Top attackers
+
+Collected log: the top attacker is 203.0.113.10. Top three are 203.0.113.10 (15), 198.51.100.24 (14) and 198.51.100.77 (8).
+Server log: the top attacker is 203.0.113.10. Top three are 203.0.113.10 (51), 198.51.100.24 (37) and 198.51.100.77 (15).
+The ranking is the same, so the collected log would still give the right answer for who attacked most. The numbers are a lot smaller though because the collected log stops at 08:46.
+
+Targeted usernames
+
+Full list from the server log: admin, root, guest, test, backup, oracle and invalid.
+invalid is not a real username. It comes from this line:
+Failed password for invalid user postgres from 203.0.113.10
+The script prints the word after "for", and on this line that word is "invalid" instead of the username.
+
+access.log report
+
+For access.log the script printed 0 failed passwords and the top attacker and username parts were empty. It's not wrong, it just doesn't mean anything because access.log is a web log and has no SSH logins. I would make it print a message saying there are no SSH logins in the file.
+
+Firewall
+
+203.0.113.10 and 198.51.100.24 were blocked on port 22 but still show up in auth.log. Maybe the block rule was only added after the attack had already started, or the attackers reached the SSH server another way that the firewall rule didn't cover.

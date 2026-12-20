@@ -1,0 +1,36 @@
+Lab 8 Investigation
+
+check_ip.sh table
+
+IP               auth.log      access.log    firewall.log
+203.0.113.10     FOUND (15)    FOUND (21)    FOUND (1)
+198.51.100.24    FOUND (14)    FOUND (19)    FOUND (1)
+203.0.113.200    FOUND (5)     NOT FOUND     FOUND (1)
+
+investigate.sh runs
+
+./investigate.sh case/logs/auth.log 198.51.100.77
+IP address, 8 times in the log, risk MEDIUM, no firewall lines, not in IOC list. Exit code 0
+
+./investigate.sh case/logs/auth.log 203.0.113.200
+IP address, 5 times in the log, risk MEDIUM, firewall: BLOCK 203.0.113.200 -> 10.0.0.30:3389, in IOC list. Exit code 0
+
+./investigate.sh case/logs/access.log 203.0.113.77
+IP address, 12 times in the log, risk NONE, no firewall lines, not in IOC list. Exit code 0
+
+./investigate.sh case/logs/auth.log admin
+Username, 17 failed, 0 accepted, LEGACY account. Exit code 0
+
+./investigate.sh case/logs/auth.log alice
+Username, 0 failed, 6 accepted, CURRENT account. Exit code 0
+
+./investigate.sh case/logs/missing.log admin
+Error: file does not exist. Exit code 2
+
+Questions
+
+1. 198.51.100.77 is not in the IOC list and not in the firewall log even though it had 8 failed logins. So you can't just rely on the IOC list because it misses attackers.
+
+2. The firewall blocked 203.0.113.200 on port 3389 which is RDP (Remote Desktop). In auth.log it was attacking SSH.
+
+3. 203.0.113.77 was sending requests to pages like /admin and /wp-login.php using tools like curl and sqlmap. It looks like it was scanning the website for login pages.

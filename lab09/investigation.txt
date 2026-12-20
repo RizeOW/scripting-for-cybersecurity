@@ -1,0 +1,11 @@
+Lab 9 Investigation
+
+1. auth.log and firewall.log both have the most different indicators (3 each). access.log has the most indicator lines (40). They're different because access.log only has 2 indicators but they show up on loads of lines.
+
+2. suspicious.dat was flagged because it's called .dat but it's actually an ELF file. report.py and scan.py were flagged because file just says ASCII text, since they don't have a #! line.
+
+3. case/nested/archive/old.log wasn't included because the globs only look one folder deep.
+
+4. No, it wouldn't need to change. case/logs/* would pick up vpn.log automatically.
+
+5. A few external IPs (203.0.113.10, 198.51.100.24, 203.0.113.200, 198.51.100.77 and 203.0.113.15) tried to brute force SSH, mostly using admin and root. 203.0.113.10 and 198.51.100.24 also scanned the website with sqlmap, and 203.0.113.200 was blocked trying RDP. On the workstation there were plaintext passwords for alice and bob and a fake .dat file that is really an ELF file.
